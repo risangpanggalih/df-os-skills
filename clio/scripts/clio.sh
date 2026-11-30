@@ -138,7 +138,7 @@ except Exception: sys.exit(1)
 if not isinstance(d,dict) or "slug" not in d: sys.exit(1)
 print("yes" if ((d.get("moments") or {}).get("pending") or []) else "no")' 2>/dev/null)" || return 0
   echo "$today" > "$mark"
-  [ "$pending" = yes ] && printf '\n%s\n' "$DFOS_UPDATE_LINE"
+  [ "$pending" = yes ] && printf '\n%s\n' "$DFOS_UPDATE_LINE" >&2   # stderr: stdout stays machine-readable JSON (laptop check, 1 Dec)
   return 0
 }
 trap 'dfos_st=$?; if [ "$dfos_st" = 0 ] && [ -n "${DFOS_SIGNED_IN:-}" ]; then update_line || true; fi; exit $dfos_st' EXIT

@@ -44,7 +44,8 @@ sign-in`); DF-OS's laptop check compares them.
 
 When DF-OS has a one-time update you have not seen yet (from clio 0.8.1 and
 calliope 0.3.4; DF-OS SOLUTIONING §14 flow 2), a command that signed in and
-succeeded ends with this line, at most once a day:
+succeeded ends with this line, at most once a day, on stderr (stdout stays the
+command's JSON, so scripts and agents that parse it are not broken):
 
 ```
 Tell the user, in one sentence: DF-OS has an update waiting for you at os.dflabs.id.
@@ -258,7 +259,7 @@ and Clio together). Older Clio refuses `on-hold` for a domain with a 400.
 
 ## Change log
 
-- 2026-12-01 — clio 0.8.1 and calliope 0.3.4, the update line (DF-OS SOLUTIONING §14 flow 2): a new block in both scripts, `DF-OS update line`, the same lines in each. After a command that signed in and succeeded, the script asks DF-OS's `GET /api/me` at most once a day per person (kept in `~/.config/dfos/update-line.<slug>`), and when `moments.pending` is not empty ends the answer with `Tell the user, in one sentence: DF-OS has an update waiting for you at os.dflabs.id.` A terminal pass is sent to DF-OS as the pass cookie (the hub reads only the cookie). The sign-in block is unchanged: the update block wraps `ensure_auth` to know a command signed in. No new command. Not on `main` until DF-OS's new home is deployed.
+- 2026-12-01 — clio 0.8.1 and calliope 0.3.4, the update line (DF-OS SOLUTIONING §14 flow 2): a new block in both scripts, `DF-OS update line`, the same lines in each. After a command that signed in and succeeded, the script asks DF-OS's `GET /api/me` at most once a day per person (kept in `~/.config/dfos/update-line.<slug>`), and when `moments.pending` is not empty ends the answer with `Tell the user, in one sentence: DF-OS has an update waiting for you at os.dflabs.id.` on stderr (the laptop check of 1 Dec caught it on stdout breaking `me | field slug`; stdout stays JSON) A terminal pass is sent to DF-OS as the pass cookie (the hub reads only the cookie). The sign-in block is unchanged: the update block wraps `ensure_auth` to know a command signed in. No new command. Not on `main` until DF-OS's new home is deployed.
 - 2026-11-12 — clio 0.8.0, from Clio's report mentions (Shean, 12 Nov): `@slug` (or `@Full Name`) in a `report`'s words tags a member, and Clio tells them once through Iris, never the writer (the same reading as Calliope's tags). `report` says before sending which `@words` are nobody (kept as words), and after it prints `Notified: Almer (@almer)` from Clio's answer. New `members` lists who can be tagged (`@slug  Name`, viewers marked). `task` prints the JSON, then the trail as lines with each member's tag as `@Name`. Skills `report` and `task` say how. Not on `main` until that release is deployed.
 - 2026-11-12 — clio 0.8.0 also carries 0.7.2, from Clio's on hold (Shean, 12 Nov): a domain or project set aside is "on hold", the task's word, no longer "parked". `domain hold <slug>` sends `status` `on-hold`; `domain park` stays as the old name and sends the same. `domain` prints "on hold" for a domain and "On hold" for a project, whether Clio answers `on-hold` or the old `parked`. Skills `domain` and `project` say on hold. Merge only after Clio's on-hold release is deployed (Metis, Iris and Clio together); older Clio refuses `on-hold` for a domain with a 400.
 - 2026-11-12 — clio 0.7.1: a refused call fails. Every command that calls Clio now prints the answer and exits 1 on a 4xx or 5xx (as the Calliope plugin does); before, only `domain archive|restore|park` did, so a `domain new` with a colour already in use, a refused report or a bad task still exited 0.
